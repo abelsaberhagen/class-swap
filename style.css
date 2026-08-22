@@ -1,0 +1,898 @@
+/* ============================================================
+   CSS Variables & Reset
+   ============================================================ */
+
+:root {
+  --brand:        #4f46e5;
+  --brand-dark:   #3730a3;
+  --brand-light:  #eef2ff;
+
+  --enrolled-bg:  #d1fae5;
+  --enrolled-fg:  #065f46;
+  --enrolled-border: #6ee7b7;
+
+  --waitlist-bg:  #fef3c7;
+  --waitlist-fg:  #92400e;
+  --waitlist-border: #fcd34d;
+
+  --success-bg:   #d1fae5;
+  --success-fg:   #065f46;
+  --danger-bg:    #fee2e2;
+  --danger-fg:    #991b1b;
+  --neutral-bg:   #f1f5f9;
+  --neutral-fg:   #475569;
+
+  --text:         #0f172a;
+  --text-muted:   #64748b;
+  --border:       #e2e8f0;
+  --bg:           #f8fafc;
+  --card:         #ffffff;
+  --shadow:       0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:    0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1);
+  --shadow-lg:    0 10px 15px -3px rgba(0,0,0,.1), 0 4px 6px -4px rgba(0,0,0,.1);
+
+  --radius:       10px;
+  --radius-sm:    6px;
+  --radius-lg:    16px;
+  --radius-full:  9999px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   Brand
+   ============================================================ */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  background: var(--brand);
+  color: #fff;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+
+/* ============================================================
+   Setup Screen
+   ============================================================ */
+
+.setup-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 60%, #faf5ff 100%);
+}
+
+.setup-card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+.setup-brand {
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.setup-brand .brand-icon {
+  width: 48px;
+  height: 48px;
+  font-size: 24px;
+  border-radius: var(--radius);
+}
+
+.setup-brand .brand-name {
+  font-size: 24px;
+}
+
+.setup-tagline {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 32px;
+  line-height: 1.6;
+}
+
+.setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.setup-note {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+/* ============================================================
+   Inputs
+   ============================================================ */
+
+.input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 15px;
+  color: var(--text);
+  background: var(--card);
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+
+.input:focus {
+  border-color: var(--brand);
+  box-shadow: 0 0 0 3px rgba(79,70,229,.12);
+}
+
+.input.input-error {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239,68,68,.12);
+}
+
+/* ============================================================
+   Buttons
+   ============================================================ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  transition: background .15s, box-shadow .15s, transform .1s;
+  white-space: nowrap;
+}
+
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--brand-dark); }
+
+.btn-lg {
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: var(--radius);
+  width: 100%;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--brand);
+  border: 1.5px solid var(--brand);
+}
+.btn-outline:hover { background: var(--brand-light); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: color .15s, background .15s;
+}
+.btn-ghost:hover { color: var(--text); background: var(--neutral-bg); }
+
+.btn-ghost-small {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1.5px solid var(--border);
+  padding: 6px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color .15s;
+  display: inline-flex;
+  align-items: center;
+}
+.btn-ghost-small:hover { border-color: #94a3b8; color: var(--text); }
+
+/* ============================================================
+   Header
+   ============================================================ */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-username {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ============================================================
+   Avatar
+   ============================================================ */
+
+.avatar {
+  background: var(--brand);
+  color: #fff;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+.avatar-md { width: 40px; height: 40px; font-size: 15px; }
+.avatar-sm { width: 32px; height: 32px; font-size: 13px; }
+
+/* ============================================================
+   Nav
+   ============================================================ */
+
+.nav {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 0 24px;
+  gap: 4px;
+}
+
+/* Nav is full-width stripe */
+.header + .nav {
+  max-width: 100%;
+  padding: 0;
+  justify-content: center;
+}
+
+.nav {
+  max-width: 100%;
+  padding: 0 24px;
+  justify-content: flex-start;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 18px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color .15s, border-color .15s;
+  white-space: nowrap;
+}
+
+.nav-tab:hover { color: var(--text); }
+
+.nav-tab.active {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+
+.nav-badge {
+  background: var(--brand);
+  color: #fff;
+  border-radius: var(--radius-full);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 7px;
+  min-width: 18px;
+  text-align: center;
+}
+
+/* ============================================================
+   Content
+   ============================================================ */
+
+.content {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+/* ============================================================
+   Schedule Tab
+   ============================================================ */
+
+.tab-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.class-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+  gap: 16px;
+}
+
+.section-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.section-desc {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.course-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.empty-list {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 8px 0;
+}
+
+/* ============================================================
+   Course Chips
+   ============================================================ */
+
+.course-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1.5px solid;
+  font-size: 13px;
+  transition: box-shadow .15s;
+}
+
+.chip-enrolled {
+  background: var(--enrolled-bg);
+  border-color: var(--enrolled-border);
+  color: var(--enrolled-fg);
+}
+
+.chip-waitlisted {
+  background: var(--waitlist-bg);
+  border-color: var(--waitlist-border);
+  color: var(--waitlist-fg);
+}
+
+.chip-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.chip-code {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.chip-name {
+  font-size: 12px;
+  opacity: .85;
+}
+
+.chip-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  opacity: .5;
+  transition: opacity .15s;
+  padding: 0 2px;
+  display: flex;
+  align-items: center;
+}
+.chip-remove:hover { opacity: 1; }
+
+/* ============================================================
+   Find Trades tab
+   ============================================================ */
+
+.page-header {
+  margin-bottom: 8px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.page-desc {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.trade-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: box-shadow .2s;
+}
+.trade-card:hover { box-shadow: var(--shadow-md); }
+
+.trade-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.trade-card-identity {
+  flex: 1;
+  min-width: 0;
+}
+
+.trade-student-name {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.trade-student-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.trade-exchange {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background: var(--bg);
+  border-radius: var(--radius);
+  flex-wrap: wrap;
+}
+
+.trade-leg {
+  flex: 1;
+  min-width: 140px;
+}
+
+.leg-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .6px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.leg-course {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid;
+}
+
+.chip-enrolled-display {
+  background: var(--enrolled-bg);
+  border-color: var(--enrolled-border);
+  color: var(--enrolled-fg);
+}
+
+.chip-waitlisted-display {
+  background: var(--waitlist-bg);
+  border-color: var(--waitlist-border);
+  color: var(--waitlist-fg);
+}
+
+.leg-code {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.leg-name {
+  font-size: 12px;
+  opacity: .85;
+}
+
+.trade-arrow {
+  font-size: 22px;
+  color: var(--brand);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   Status Pills
+   ============================================================ */
+
+.status-pill {
+  padding: 3px 10px;
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.pill-pending  { background: #fef9c3; color: #713f12; }
+.pill-accepted { background: var(--success-bg); color: var(--success-fg); }
+.pill-declined { background: var(--danger-bg); color: var(--danger-fg); }
+
+/* ============================================================
+   Next Steps Banner
+   ============================================================ */
+
+.next-steps-banner {
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #065f46;
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   Requests Tab
+   ============================================================ */
+
+.requests-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.req-section-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.req-count {
+  background: var(--neutral-bg);
+  color: var(--text-muted);
+  border-radius: var(--radius-full);
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.request-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: box-shadow .15s;
+}
+.request-card:hover { box-shadow: var(--shadow); }
+
+.req-pending  { border-left: 3px solid #fbbf24; }
+.req-accepted { border-left: 3px solid #34d399; }
+.req-declined { border-left: 3px solid #f87171; }
+
+.request-card-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.request-card-meta { flex: 1; min-width: 0; }
+
+.request-other { font-size: 14px; color: var(--text); }
+.request-date  { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+.request-courses {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.req-course {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.req-label {
+  color: var(--text-muted);
+  min-width: 80px;
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.req-code {
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.chip-enrolled-tag {
+  background: var(--enrolled-bg);
+  color: var(--enrolled-fg);
+}
+.chip-waitlisted-tag {
+  background: var(--waitlist-bg);
+  color: var(--waitlist-fg);
+}
+
+.req-course-name {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.request-actions {
+  display: flex;
+  gap: 10px;
+}
+
+/* ============================================================
+   Empty States
+   ============================================================ */
+
+.empty-screen {
+  text-align: center;
+  padding: 60px 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.empty-icon { font-size: 48px; margin-bottom: 16px; }
+
+.empty-screen h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.empty-screen p {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.6;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+/* ============================================================
+   Find Trades Hint (on Schedule tab)
+   ============================================================ */
+
+.find-trades-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--brand-light);
+  border: 1px solid #c7d2fe;
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  font-size: 14px;
+  color: var(--brand-dark);
+}
+
+.find-trades-hint .hint-icon { font-size: 22px; flex-shrink: 0; }
+.find-trades-hint strong { display: block; margin-bottom: 2px; }
+.find-trades-hint p { margin: 0; font-size: 13px; opacity: .9; }
+
+/* ============================================================
+   Modal
+   ============================================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,.45);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 24px;
+}
+
+.modal {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 480px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: modal-in .18s ease-out;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: scale(.95) translateY(8px); }
+  to   { opacity: 1; transform: scale(1)  translateY(0);    }
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.modal-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 22px;
+  cursor: pointer;
+  color: var(--text-muted);
+  line-height: 1;
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  transition: color .15s, background .15s;
+}
+.modal-close:hover { color: var(--text); background: var(--neutral-bg); }
+
+.modal-search {
+  padding: 16px 24px 12px;
+  flex-shrink: 0;
+}
+
+.course-picker {
+  overflow-y: auto;
+  flex: 1;
+  padding: 0 8px 12px;
+}
+
+.picker-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background .12s;
+}
+.picker-item:hover { background: var(--brand-light); }
+
+.picker-code {
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--brand);
+  min-width: 80px;
+}
+
+.picker-name {
+  font-size: 13.5px;
+  color: var(--text);
+}
+
+.picker-empty {
+  padding: 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (max-width: 600px) {
+  .setup-card { padding: 32px 24px; }
+  .content    { padding: 20px 16px 48px; }
+  .class-section,
+  .trade-card,
+  .requests-section { padding: 18px 16px; }
+
+  .section-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+
+  .trade-exchange { gap: 10px; padding: 12px; }
+  .trade-arrow    { transform: rotate(90deg); width: 100%; text-align: center; }
+
+  .request-actions { flex-direction: column; }
+  .request-actions .btn { width: 100%; }
+
+  .header-username { display: none; }
+}
